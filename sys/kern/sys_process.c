@@ -501,7 +501,7 @@ ptrace_ctrl(struct proc *p, int req, pid_t pid, caddr_t addr, int data)
 
 		mtx_enter(&tr->ps_mtx);
 		process_untrace(tr);
-		atomic_clearbits_int(&tr->ps_flags, PS_WAITED);
+		atomic_clearbits_int(&tr->ps_flags, PS_WAITMASK);
 		mtx_leave(&tr->ps_mtx);
 
 	sendsig:
