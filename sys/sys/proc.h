@@ -328,6 +328,9 @@ struct process {
 #define	PS_STOPPED	0x40000000	/* Stopped process */
 #define	PS_TRAPPED	0x80000000	/* Stopped due to tracing event */
 
+/* flags used by dowait6 which should be cleared before setting a new one */
+#define PS_WAITMASK	(PS_WAITED | PS_STOPPED | PS_TRAPPED | PS_CONTINUED)
+
 #define	PS_BITS \
     ("\20" "\01CONTROLT" "\02EXEC" "\03INEXEC" "\04EXITING" "\05SUGID" \
      "\06SUGIDEXEC" "\07PPWAIT" "\010ISPWAIT" "\011PROFIL" "\012TRACED" \
