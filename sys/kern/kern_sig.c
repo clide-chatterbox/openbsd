@@ -1508,7 +1508,7 @@ proc_trap(struct proc *p, int signum)
 	 */
 	proc_suspend_check_locked(p, 0);
 
-	atomic_setbits_int(&pr->ps_flags, PS_STOPPING | PS_TRAPPED);
+	atomic_setbits_int(&pr->ps_flags, PS_STOPPING);
 	SCHED_LOCK();
 	process_stop(pr, P_SUSPSIG, SINGLE_SUSPEND);
 	atomic_setbits_int(&p->p_flag, P_SUSPSIG);
@@ -1714,8 +1714,13 @@ process_suspend_signal(struct process *pr)
 		return;
 
 	if (pr->ps_single == NULL) {
+		int trapped = 0;
+
+		if (pr->ps_trapped != NULL)
+			trapped = PS_TRAPPED;
+
 		atomic_clearbits_int(&pr->ps_flags, PS_STOPPING | PS_WAITMASK);
-		atomic_setbits_int(&pr->ps_flags, PS_STOPPED);
+		atomic_setbits_int(&pr->ps_flags, PS_STOPPED | trapped);
 
 		if ((pr->ps_pptr->ps_sigacts->ps_sigflags & SAS_NOCLDSTOP) == 0)
 			prsignal(pr->ps_pptr, SIGCHLD);
